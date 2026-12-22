@@ -1,16 +1,21 @@
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
-int count = 0 ;
-int n = nums.size();
-for(int i = 0 ; i < n ; i++){
-    if(i < n -1 && nums[i] == nums[i+1]){
-        continue;
+        int n = nums.size();
+        if(n == 0){
+            return 0 ;
+        }
+        int uniqueposition = 1 ;
+        for(int i = 1 ; i < n ; i++){
+            int current = i ;
+            if(nums[current] != nums[uniqueposition -1 ]){
+               nums[uniqueposition] = nums[current]  ;
+               uniqueposition ++;
+            }
+
+
+
+        }
+return uniqueposition ;
     }
-    else{
-        nums[count] = nums[i];
-        count++;
-    }}
-    return count;
-}
 };

@@ -1,47 +1,41 @@
 class Solution {
 public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
-        vector<int> ans ;
-        int row = matrix.size();
-        int col = matrix[0].size();
-    int count= 0;
-    int total = row*col;
-    
-    int startingrow = 0;
-    int startingcolumn = 0 ;
-    int endingcolumn = col - 1;
-    int endingrow = row - 1;
+        if(matrix.empty()|| matrix[0].empty()){
+            return {};
+        }
+        vector<int> order ;
+        int top = 0 ;
+        int bottom = matrix.size() - 1 ;
+        int left = 0 ;
+        int right = matrix[0].size() - 1 ;
 
-while(count < total ){
-    // for printing the starting  row 
-    for(int index = startingcolumn ;count < total && index <= endingcolumn ; index++ ){
-       ans.push_back(matrix[startingrow][index]);
-       count++;
-    }
-    startingrow++;
-    //for printing ending column 
-    for(int index = startingrow ; count < total && index <= endingrow ; index++){
-        ans.push_back(matrix[index] [endingcolumn]);
-        count++;
-    }
-    endingcolumn--;
-    //for printing the last column 
-    for(int index = endingcolumn ; count < total && index >= startingcolumn ; index-- ){
-        ans.push_back(matrix[endingrow] [index]);
-        count++;
-    }
-    endingrow--;
-    //form printing the starting column 
-    for(int index = endingrow ; count < total && index >= startingrow ; index--){
-        ans.push_back( matrix[index] [startingcolumn]);
-        count++;
-    }
-    startingcolumn++;
+        while(top <= bottom && left<= right){
+            // print the upper part of the matrix 
+            for(int col = left ; col <= right ; col++){
+                order.push_back(matrix[top][col]);
+            }
+            top++;
+            // print the right part of the matrix 
+            for(int row = top ; row <= bottom ; row++ ){
+                order.push_back(matrix[row][right]);
 
-   
+            }
+
+            right -- ;
+if(top<= bottom){
+            for(int col = right ; col >= left ; col--){
+                order.push_back(matrix[bottom][col]);
+            }  
+            bottom--;
 }
+if(left <= right){
+            for(int row = bottom ; row >= top ; row--){
+                order.push_back(matrix[row][left]);
+            }
+           left++;}
+        }
+        return order ;
 
-
-return ans;
     }
 };
